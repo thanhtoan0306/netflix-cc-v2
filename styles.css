@@ -1,0 +1,25 @@
+#ncc-overlay {
+  --ncc-font-size: 28px;
+  --ncc-bg-opacity: 0.9;
+  position: fixed;
+  left: 50%;
+  bottom: 14vh;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  max-width: 80vw;
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--ncc-font-size);
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 0 2px rgba(0,0,0,0.6), 0 0 8px rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, var(--ncc-bg-opacity));
+  padding: 8px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+#ncc-overlay.ncc-hidden { display: none; }
+
+
+
