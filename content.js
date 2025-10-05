@@ -22,8 +22,14 @@
     const overlay = ensureOverlay();
     overlay.textContent = text || '';
     const pinyinEl = document.getElementById(PINYIN_ID);
-    if (pinyinEl && window.NCC_PINYIN) {
-      pinyinEl.textContent = window.NCC_PINYIN.toPinyin(text || '');
+    if (pinyinEl) {
+      let py = '';
+      if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
+        try {
+          py = window.pinyinPro.pinyin(text || '', { toneType: 'mark', type: 'string' });
+        } catch (_) {}
+      }
+      pinyinEl.textContent = py || '';
     }
   }
 
