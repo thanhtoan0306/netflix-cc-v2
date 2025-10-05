@@ -1,5 +1,6 @@
 (() => {
   const OVERLAY_ID = 'ncc-overlay';
+  const PINYIN_ID = 'ncc-overlay-pinyin';
 
   function ensureOverlay() {
     let overlay = document.getElementById(OVERLAY_ID);
@@ -8,12 +9,22 @@
       overlay.id = OVERLAY_ID;
       document.documentElement.appendChild(overlay);
     }
+    let pinyin = document.getElementById(PINYIN_ID);
+    if (!pinyin) {
+      pinyin = document.createElement('div');
+      pinyin.id = PINYIN_ID;
+      overlay.insertAdjacentElement('afterend', pinyin);
+    }
     return overlay;
   }
 
   function setOverlayText(text) {
     const overlay = ensureOverlay();
     overlay.textContent = text || '';
+    const pinyinEl = document.getElementById(PINYIN_ID);
+    if (pinyinEl && window.NCC_PINYIN) {
+      pinyinEl.textContent = window.NCC_PINYIN.toPinyin(text || '');
+    }
   }
 
   function applySettings({ hidden, fontSize, opacity }) {
