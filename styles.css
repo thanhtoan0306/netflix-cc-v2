@@ -30,10 +30,12 @@
   max-width: 80vw;
   color: #ff4d4f; /* red */
   font-weight: 700;
-  font-size: calc(var(--ncc-font-size) * 0.85);
+  /* Increase default pinyin size */
+  font-size: calc(var(--ncc-font-size) * 1.05);
   line-height: 1.2;
   text-align: center;
   text-shadow: 0 0 2px rgba(0,0,0,0.6), 0 0 8px rgba(0,0,0,0.6);
+  /* Solid black background using overlay opacity variable */
   background: rgba(0, 0, 0, var(--ncc-bg-opacity));
   padding: 4px 8px;
   border-radius: 8px;

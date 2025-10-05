@@ -20,16 +20,19 @@
 
   function setOverlayText(text) {
     const overlay = ensureOverlay();
-    overlay.textContent = text || '';
+    let py = '';
+    if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
+      try {
+        py = window.pinyinPro.pinyin(text || '', { toneType: 'mark', type: 'string' });
+      } catch (_) {}
+    }
+    overlay.textContent = py || '';
+
+    // Hide secondary pinyin line if present since overlay now shows pinyin
     const pinyinEl = document.getElementById(PINYIN_ID);
     if (pinyinEl) {
-      let py = '';
-      if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
-        try {
-          py = window.pinyinPro.pinyin(text || '', { toneType: 'mark', type: 'string' });
-        } catch (_) {}
-      }
-      pinyinEl.textContent = py || '';
+      pinyinEl.textContent = '';
+      pinyinEl.style.display = 'none';
     }
   }
 
